@@ -245,13 +245,20 @@ const CATEGORIES = [
   {
     id: "places",
     name: "Lugares",
-    emoji: "🗺️",
+    emoji: "🏫",
     words: [
       "Playa", "Hospital", "Escuela", "Aeropuerto", "Cine", "Supermercado",
       "Biblioteca", "Gimnasio", "Zoológico", "Museo", "Iglesia", "Estadio",
       "Parque de diversiones", "Circo", "Restaurante", "Panadería",
       "Farmacia", "Banco", "Cárcel", "Estación de bomberos", "Granja",
       "Bosque", "Desierto", "Montaña", "Volcán", "Isla", "Selva",
+    ],
+  },
+  {
+    id: "famous-places",
+    name: "Lugares famosos",
+    emoji: "🗽",
+    words: [
       "Machu Picchu", "Chichén Itzá", "Torre Eiffel",
       "Estatua de la Libertad", "Cristo Redentor", "Pirámides de Egipto",
       "Gran Muralla China", "Coliseo Romano", "Cataratas del Iguazú",
