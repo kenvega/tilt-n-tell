@@ -85,7 +85,9 @@ const CATEGORIES = [
       "Pocahontas", "Cómo Entrenar a tu Dragón", "Megamente",
       "Lluvia de Hamburguesas", "Hotel Transylvania", "Río",
       "El Gato con Botas", "Soul", "Grandes Héroes", "Ralph el Demoledor",
-      "Coraline", "La Bella Durmiente",
+      "Coraline", "La Bella Durmiente", "Las Locuras del Emperador",
+      "Chicken Little", "Pollitos en Fuga", "Tierra de Osos",
+      "Vacas Vaqueras",
     ],
   },
   {
