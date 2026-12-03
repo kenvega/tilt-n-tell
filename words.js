@@ -7,6 +7,8 @@
 //    Reorder the blocks below to reorder the cards.
 //  - `name`  -> shown to players (Spanish).
 //  - `emoji` -> shown on the category card.
+//  - `examples` -> 2 easy, well-known words from `words`, shown on the
+//               category card so players can see what it is about.
 //  - `id`    -> internal only. Keep it unique, lowercase, no spaces.
 //  - `words` -> shown to players (Spanish). Order does not matter,
 //               words are shuffled at the start of every round.
@@ -19,6 +21,7 @@ const CATEGORIES = [
     id: "animals",
     name: "Animales",
     emoji: "🐘",
+    examples: ["León", "Pingüino"],
     words: [
       "Perro", "Gato", "Elefante", "Jirafa", "León", "Tigre", "Mono",
       "Cocodrilo", "Serpiente", "Tortuga", "Conejo", "Caballo", "Vaca",
@@ -43,6 +46,7 @@ const CATEGORIES = [
     id: "movies",
     name: "Películas",
     emoji: "🎬",
+    examples: ["Titanic", "Harry Potter"],
     words: [
       "Titanic", "Mi Pobre Angelito", "Volver al Futuro", "Jurassic Park",
       "E.T.", "La Guerra de las Galaxias", "Harry Potter",
@@ -74,6 +78,7 @@ const CATEGORIES = [
     id: "animated-movies",
     name: "Películas animadas",
     emoji: "🧸",
+    examples: ["Shrek", "Toy Story"],
     words: [
       "Toy Story", "El Rey León", "Coco", "IntensaMente", "Buscando a Nemo",
       "Shrek", "Frozen", "Los Increíbles", "Monsters Inc.", "Cars",
@@ -94,6 +99,7 @@ const CATEGORIES = [
     id: "tv-series",
     name: "Series de TV",
     emoji: "📺",
+    examples: ["Friends", "La Casa de Papel"],
     words: [
       "Friends", "Breaking Bad", "La Casa de Papel", "Stranger Things",
       "Juego de Tronos", "El Juego del Calamar", "Betty la Fea", "Rebelde",
@@ -109,6 +115,7 @@ const CATEGORIES = [
     id: "cartoons",
     name: "Dibujos animados",
     emoji: "🐰",
+    examples: ["Bob Esponja", "Los Simpson"],
     words: [
       "Bob Esponja", "Los Simpson", "Tom y Jerry", "Los Picapiedra",
       "Scooby-Doo", "Las Chicas Superpoderosas", "El Laboratorio de Dexter",
@@ -129,6 +136,7 @@ const CATEGORIES = [
     id: "video-games",
     name: "Videojuegos",
     emoji: "🎮",
+    examples: ["Minecraft", "Mario Kart"],
     words: [
       "Minecraft", "Fortnite", "Super Mario Bros", "Mario Kart", "Pac-Man",
       "Tetris", "Call of Duty", "Among Us", "Mortal Kombat", "Street Fighter",
@@ -148,6 +156,7 @@ const CATEGORIES = [
     id: "characters",
     name: "Personajes",
     emoji: "🧙",
+    examples: ["Pikachu", "Cenicienta"],
     words: [
       "Voldemort", "Sherlock Holmes", "Don Quijote", "Robin Hood", "El Zorro",
       "Cenicienta", "Blancanieves", "Caperucita Roja", "Rapunzel", "Pinocho",
@@ -167,6 +176,7 @@ const CATEGORIES = [
     id: "actors",
     name: "Actores y actrices",
     emoji: "🌟",
+    examples: ["Brad Pitt", "Will Smith"],
     words: [
       "Brad Pitt", "Leonardo DiCaprio", "Tom Cruise", "Johnny Depp",
       "Will Smith", "Tom Hanks", "Morgan Freeman", "Arnold Schwarzenegger",
@@ -185,6 +195,7 @@ const CATEGORIES = [
     id: "music-artists",
     name: "Cantantes y bandas",
     emoji: "🎤",
+    examples: ["Shakira", "Bad Bunny"],
     words: [
       "Lady Gaga", "Bruno Mars", "Billie Eilish", "Harry Styles",
       "The Weeknd", "Adele", "Daddy Yankee", "Don Omar", "Wisin & Yandel",
@@ -206,6 +217,7 @@ const CATEGORIES = [
     id: "food",
     name: "Comida",
     emoji: "🌮",
+    examples: ["Pizza", "Helado"],
     words: [
       "Tacos", "Empanadas", "Arepas", "Tamales", "Ceviche", "Churros",
       "Manjar blanco", "Alfajores", "Choripán", "Milanesa", "Sushi", "Pizza",
@@ -221,6 +233,7 @@ const CATEGORIES = [
     id: "peruvian-food",
     name: "Comidas peruanas",
     emoji: "🍲",
+    examples: ["Lomo saltado", "Picarones"],
     words: [
       "Pollo a la brasa", "Lomo saltado", "Ají de gallina", "Causa",
       "Papa a la huancaína", "Anticuchos", "Arroz chaufa", "Salchipapa",
@@ -239,6 +252,7 @@ const CATEGORIES = [
     id: "food-brands",
     name: "Marcas de comida",
     emoji: "🍫",
+    examples: ["Coca-Cola", "Oreo"],
     words: [
       "Coca-Cola", "Pepsi", "Fanta", "Sprite", "Nutella", "Oreo", "Doritos",
       "Cheetos", "Pringles", "Lay's", "Kinder", "M&M's", "Bimbo", "Red Bull",
@@ -253,6 +267,7 @@ const CATEGORIES = [
     id: "peruvian-brands",
     name: "Marcas peruanas",
     emoji: "🇵🇪",
+    examples: ["Inca Kola", "Sublime"],
     words: [
       "Inca Kola", "Kola Real", "Concordia", "Frugos", "Pulp",
       "Cielo", "San Luis", "San Mateo", "Volt", "Gloria", "Pura Vida",
@@ -268,6 +283,7 @@ const CATEGORIES = [
     id: "actions",
     name: "Acciones",
     emoji: "🕺",
+    examples: ["Bailar", "Estornudar"],
     words: [
       "Bailar", "Nadar", "Cocinar", "Dormir", "Roncar", "Estornudar",
       "Correr", "Saltar soga", "Manejar", "Andar en bicicleta",
@@ -288,6 +304,7 @@ const CATEGORIES = [
     id: "places",
     name: "Lugares",
     emoji: "🏫",
+    examples: ["Playa", "Hospital"],
     words: [
       "Playa", "Hospital", "Escuela", "Aeropuerto", "Cine", "Supermercado",
       "Biblioteca", "Gimnasio", "Zoológico", "Museo", "Iglesia", "Estadio",
@@ -304,6 +321,7 @@ const CATEGORIES = [
     id: "famous-places",
     name: "Lugares famosos",
     emoji: "🗽",
+    examples: ["Torre Eiffel", "Disneylandia"],
     words: [
       "Machu Picchu", "Chichén Itzá", "Torre Eiffel",
       "Estatua de la Libertad", "Cristo Redentor", "Pirámides de Egipto",
@@ -321,6 +339,7 @@ const CATEGORIES = [
     id: "peru-places",
     name: "Lugares del Perú",
     emoji: "🏔️",
+    examples: ["Paracas", "Huacachina"],
     words: [
       "Machu Picchu", "Paracas", "Huacachina", "Islas Ballestas",
       "Lago Titicaca", "Huascarán", "Montaña de Siete Colores", "El Misti",
@@ -337,6 +356,7 @@ const CATEGORIES = [
     id: "lima-places",
     name: "Lugares de Lima",
     emoji: "🏙️",
+    examples: ["Gamarra", "Parque Kennedy"],
     words: [
       "Gamarra", "Parque de las Leyendas", "Circuito Mágico del Agua",
       "Puente de los Suspiros", "Parque Kennedy", "Parque del Amor",

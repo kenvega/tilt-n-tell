@@ -319,8 +319,8 @@ const ALL_CATEGORIES = (() => {
   }
   return {
     id: "all",
-    name: "Todas las categorías", // shown on the results screen
-    cardName: "Todas",            // shown on the home screen card
+    name: "Todas mezcladas",
+    cardSubtitle: "Palabras de cada categoría", // shown under the name, instead of examples
     emoji: "🎲",
     words: [...sourceOf.keys()],
     sourceOf,
@@ -631,11 +631,11 @@ function renderCategories() {
     emoji.textContent = cat.emoji;
     const name = document.createElement("span");
     name.className = "name";
-    name.textContent = cat.cardName || cat.name;
-    const count = document.createElement("span");
-    count.className = "count";
-    count.textContent = `${cat.words.length} palabras`;
-    btn.append(emoji, name, count);
+    name.textContent = cat.name;
+    const examples = document.createElement("span");
+    examples.className = "examples";
+    examples.textContent = cat.cardSubtitle || (cat.examples || []).join(" · ");
+    btn.append(emoji, name, examples);
     btn.addEventListener("click", () => onCategoryChosen(cat));
     els.categoryGrid.append(btn);
   }

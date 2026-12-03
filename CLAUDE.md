@@ -9,6 +9,9 @@ All game content (categories and words) lives in `words.js`. See `README.md` for
   suggestions grouped by category and wait for approval before editing `words.js`.
 - **Never add anything that was not asked for**, not even "nice extras". If something extra
   seems like a good fit, mention it as a question.
+- Every category has exactly 2 `examples`: easy, well-known words from its own list, shown
+  on the home screen card. When suggesting a new category, suggest its 2 examples too. If an
+  example word is removed or renamed, suggest a replacement.
 - After editing, check that `words.js` still loads and that no new word repeats a word in
   another category (in "all categories" mode a repeated word only shows once).
 - Keep the existing formatting: 2-space indent, words wrapped at about 78 characters.
