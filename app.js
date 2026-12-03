@@ -635,7 +635,10 @@ function renderCategories() {
     const examples = document.createElement("span");
     examples.className = "examples";
     examples.textContent = cat.cardSubtitle || (cat.examples || []).join(" · ");
-    btn.append(emoji, name, examples);
+    const text = document.createElement("span");
+    text.className = "text";
+    text.append(name, examples);
+    btn.append(emoji, text);
     btn.addEventListener("click", () => onCategoryChosen(cat));
     els.categoryGrid.append(btn);
   }
