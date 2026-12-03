@@ -133,7 +133,10 @@ const CATEGORIES = [
       "Casino", "Soda San Jorge", "Charada",
       "Chocosoda", "Picaras", "Chocman", "Primor", "Don Vittorio", "Alacena",
       "Ajinomen", "Sibarita", "Costeño", "Bembos", "Pardos Chicken",
-      "Norky's", "Rokys",
+      "Norky's", "Rokys", "Guaraná", "Cifrut", "Cañonazo", "Yape", "BCP",
+      "Interbank", "Plaza Vea", "Wong", "Tambo", "Inkafarma", "Sapolio",
+      "Cineplanet", "Promart", "Oechsle", "Primax", "Ésika", "Coolbox",
+      "Platanitos", "Teleticket", "Trome", "Coney Park", "El Comercio",
     ],
   },
   {
