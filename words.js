@@ -116,7 +116,8 @@ const CATEGORIES = [
       "Snickers", "KitKat", "Ferrero Rocher", "Trident", "Halls", "Mentos",
       "Nescafé", "Tang", "McDonald's", "KFC", "Burger King", "Starbucks",
       "Subway", "Domino's", "Pizza Hut", "Papa John's", "Tic Tac", "Ritz",
-      "Club Social", "Popeyes",
+      "Club Social", "Popeyes", "Ajinomoto", "Bubbaloo", "Chocapic",
+      "Powerade",
     ],
   },
   {
