@@ -19,7 +19,8 @@ const SMOOTHING = 0.35;        // 0..1, lower = smoother but slower sensor readi
 
 const POSITION_HOLD_MS = 700;  // how long the phone must stay on the forehead before countdown
 const COUNTDOWN_SECONDS = 3;
-const FEEDBACK_MIN_MS = 700;   // minimum time the green/orange screen is shown
+const FEEDBACK_MIN_MS = 700;   // green/orange screen time; then the clock stops until neutral
+const STRAIGHTEN_MS = 1400;    // still not neutral by now: show "Endereza el teléfono"
 const TIMEUP_SCREEN_MS = 1800; // how long "¡Tiempo!" is shown before the results
 const LAST_SECONDS_TICK = 5;   // soft tick sound during the last N seconds
 const SENSOR_TIMEOUT_MS = 2000;
@@ -356,6 +357,7 @@ function startGame() {
     endsAt: 0,
     currentWord: null,
     armed: false,
+    straightenShown: false,
     lastCountNumber: null,
     lastTickSecond: null,
     correct: [],
@@ -467,7 +469,12 @@ function gameLoop() {
 
     case "playing":
     case "feedback": {
-      const remaining = (game.endsAt - now) / 1000;
+      // During feedback the clock only runs for the normal FEEDBACK_MIN_MS.
+      // After that it stops until the phone is back to neutral, so a player
+      // who can't find the position doesn't lose time.
+      const pausedSince =
+        game.phase === "feedback" ? game.phaseStartedAt + FEEDBACK_MIN_MS : Infinity;
+      const remaining = (game.endsAt - Math.min(now, pausedSince)) / 1000;
       els.timer.textContent = formatTime(remaining);
 
       if (remaining <= 0) {
@@ -491,12 +498,20 @@ function gameLoop() {
         } else if (rel > TILT_TRIGGER) {
           answer("pass");
         }
-      } else if (now - game.phaseStartedAt >= FEEDBACK_MIN_MS && Math.abs(rel) < TILT_NEUTRAL) {
-        // Back to neutral after the feedback: show the next word.
-        setStageState(null);
-        setPhase("playing");
-        game.armed = true;
-        nextWord();
+      } else if (now >= pausedSince) {
+        if (Math.abs(rel) < TILT_NEUTRAL) {
+          // Back to neutral: give back the paused time and show the next word.
+          game.endsAt += now - pausedSince;
+          setStageState(null);
+          setPhase("playing");
+          game.armed = true;
+          nextWord();
+        } else if (!game.straightenShown && now - game.phaseStartedAt >= STRAIGHTEN_MS) {
+          // Still tilted: tell the friends what to say, on the start-screen background.
+          game.straightenShown = true;
+          setStageState(null);
+          setMain("Endereza el teléfono");
+        }
       }
       break;
     }
@@ -545,6 +560,7 @@ function answer(result) {
     setMain("Paso", game.currentWord);
   }
   game.currentWord = null;
+  game.straightenShown = false;
   setPhase("feedback");
 }
 

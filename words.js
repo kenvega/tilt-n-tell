@@ -45,7 +45,7 @@ const CATEGORIES = [
     id: "actions",
     name: "Acciones",
     emoji: "🕺",
-    examples: ["Bailar", "Estornudar"],
+    examples: ["Bailar", "Saltar soga"],
     words: [
       "Bailar", "Nadar", "Cocinar", "Dormir", "Roncar", "Estornudar",
       "Correr", "Saltar soga", "Manejar", "Andar en bicicleta",
